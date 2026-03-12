@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Next.js Authentication System (Cookie + SSR)
 
-## Getting Started
+## Tech stack
 
-First, run the development server:
+- Next.js App Router + TypeScript
+- TailwindCSS
+- Server Components + Server Actions
+- Cookie-based authentication (HttpOnly)
+- SSR protection for protected routes
+- Framer Motion animations
+
+## Getting started
+
+Install deps and run dev server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo credentials
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Email: `mhd.salman@example.com`
+- Password: `password123`
 
-## Learn More
+## Routes
 
-To learn more about Next.js, take a look at the following resources:
+- **`/login`**: Public login page (server component + client form)
+- **`/dashboard`**: Protected dashboard (SSR guarded)
+- **`/`**: Redirects to `/dashboard` if authenticated, otherwise `/login`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## How auth works (high level)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Login**: `app/(public)/login/actions.ts` validates credentials and sets an HttpOnly cookie (`auth_session`).
+- **Session read**: Server components read `auth_session` via `cookies()` in `lib/auth.ts`.
+- **SSR guard**: `app/(protected)/dashboard/layout.tsx` calls `requireUser()` and redirects to `/login` if missing.
+- **Middleware**: `middleware.ts` blocks unauthenticated access to `/dashboard/*` early.
 
-## Deploy on Vercel
+## Dark mode
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Theme is controlled by a cookie (`theme_preference`) and applied server-side in `app/layout.tsx`.
+- Toggle is available in the dashboard header.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Animations
+
+- **Page transitions**: `app/template.tsx`
+- **Sidebar collapse + hover**: `components/layout/DashboardShell.tsx`
+- **Button loading**: logout button + login button pending state
+
+## Notes
+
+- The hydration warning mentioning `cz-shortcut-listen` is typically caused by a browser extension injecting DOM attributes before React hydrates.

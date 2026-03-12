@@ -1,26 +1,53 @@
+@config "../tailwind.config.ts";
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-background: 248 250 252;
+  --color-surface: 255 255 255;
+  --color-surface-muted: 241 245 249;
+  --color-border: 226 232 240;
+  --color-text: 15 23 42;
+  --color-text-muted: 100 116 139;
+  --color-primary: 14 165 233;
+  --color-primary-foreground: 248 250 252;
+  --color-secondary: 99 102 241;
+  --color-secondary-foreground: 248 250 252;
+  --color-accent: 16 185 129;
+  --color-accent-foreground: 240 253 244;
+  --color-danger: 225 29 72;
+  --color-danger-foreground: 255 241 242;
+  --color-ring: 14 165 233;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --color-background: 2 6 23;
+  --color-surface: 15 23 42;
+  --color-surface-muted: 30 41 59;
+  --color-border: 51 65 85;
+  --color-text: 226 232 240;
+  --color-text-muted: 148 163 184;
+  --color-primary: 56 189 248;
+  --color-primary-foreground: 2 6 23;
+  --color-secondary: 129 140 248;
+  --color-secondary-foreground: 15 23 42;
+  --color-accent: 52 211 153;
+  --color-accent-foreground: 2 6 23;
+  --color-danger: 251 113 133;
+  --color-danger-foreground: 2 6 23;
+  --color-ring: 125 211 252;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-background text-text antialiased;
+}
+
+main {
+  @apply min-h-screen;
+}
+
+button{
+  cursor: pointer;
+
 }
